@@ -7,7 +7,7 @@
 | latest   | ✅        |
 | < latest | ❌        |
 
-Only the latest release of `fabiocicerchia-greenlint` receives security fixes.
+Only the latest release of `greenlint` receives security fixes.
 
 ## Reporting a vulnerability
 
