@@ -147,7 +147,6 @@ jobs:
       - name: Publish to PyPI (trusted publishing)
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086  # v1.14.3
 
-
   # The repo's own publish-extension.yml; it attaches the packaged extension, so
   # it runs while the release is still a draft.
   extension:
@@ -183,7 +182,6 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ needs.release-please.outputs.tag_name }}
         run: gh release edit "$TAG" --draft=false --repo "$GITHUB_REPOSITORY"
-
 
   # The image is pushed to a registry, not attached to the release, so it has
   # nothing to land before publishing — but it does need the tag, which only
