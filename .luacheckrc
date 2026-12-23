@@ -8,6 +8,9 @@
 std = "luajit"
 globals = { "vim" }
 
+-- Callbacks spell out the signature Neovim calls them with, used or not.
+unused_args = false
+
 -- busted's describe/it/before_each in the plugin's spec files.
 files["**/tests/**"] = { std = "+busted" }
 files["**/spec/**"] = { std = "+busted" }
