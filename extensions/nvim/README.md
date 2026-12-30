@@ -8,7 +8,7 @@ greenlint has 38 rules — busy loops, sub-100ms polling, every-minute crons,
 missing log retention — each with a concrete "do instead" and a CO₂e hint whose
 arithmetic is documented against one stated model.
 
-```
+```text
 while True:        ⚠ busy loop without sleep — poll with a backoff/sleep, or use an event-driven wait
     pass
 ```
@@ -32,7 +32,7 @@ build has.
 
 The plugin lives in `extensions/nvim/` of the greenlint repository.
 
-**lazy.nvim**
+**lazy.nvim**:
 
 ```lua
 {
@@ -44,7 +44,7 @@ The plugin lives in `extensions/nvim/` of the greenlint repository.
 }
 ```
 
-**vim-plug**
+**vim-plug**:
 
 ```vim
 Plug 'fabiocicerchia/greenlint', { 'rtp': 'extensions/nvim' }
@@ -147,7 +147,7 @@ The consequences, stated rather than hidden:
 | `restartServer` | There is no server to restart |
 | `respectEditorExcludes` | Neovim has no `files.exclude` / `search.exclude` to translate — use `exclude`, or `.greenlint.toml` |
 
-**Different**
+**Different**:
 
 - **Findings pane** → the quickfix list and a float, rather than a tree view.
 - **Hover** → `:GreenlintHover`, on request, so it never competes with your LSP.

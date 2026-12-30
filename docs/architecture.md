@@ -32,7 +32,7 @@ message, and energy-saving suggestion.
 
 ## Data flow
 
-```
+```text
 paths → walk files → filter by extension → match rules → findings → report
 ```
 
@@ -129,7 +129,7 @@ generated (text, language) pairs plus every file in the standard library.
 ![Scan cost, before and after, over six workloads](performance.svg)
 
 | Workload | Before | After | |
-|---|---:|---:|---:|
+| --- | ---: | ---: | ---: |
 | Project scan · this repository, 152 files | 169 ms | 122 ms | 1.4x |
 | Project scan · CPython 3.13 stdlib, 2,394 files | 17.6 s | 11.3 s | 1.6x |
 | Walk with 250 ignore globs · 500 files | 243 ms | 43 ms | 5.7x |

@@ -21,7 +21,7 @@ A clean run means "none of the rules below matched", which is not the same as
 a green result is read for what it is.
 
 | Language | Rules | Depth |
-|---|---:|---|
+| --- | ---: | --- |
 | Python | many, incl. AST | **deep** — the only language with AST rules, so the checks are precise rather than textual |
 | JS/TS + JSX/TSX | several | **moderate** |
 | Dockerfile / YAML / SQL / Terraform | several | **moderate** — infrastructure patterns, where a single line has the largest effect |

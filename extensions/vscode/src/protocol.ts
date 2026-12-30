@@ -124,7 +124,8 @@ export class LineProtocol {
     if (this.trace) {
       const stats = message.stats as ScanStats | undefined;
       const detail = stats
-        ? ` files=${stats.files} scanned=${stats.scanned} stat=${stats.reusedFromStat} hash=${stats.reusedFromHash} skip=${stats.skipped}`
+        ? ` files=${stats.files} scanned=${stats.scanned} stat=${stats.reusedFromStat}` +
+          ` hash=${stats.reusedFromHash} skip=${stats.skipped}`
         : message.source
           ? ` source=${String(message.source)}`
           : "";

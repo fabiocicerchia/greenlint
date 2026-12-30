@@ -81,9 +81,9 @@ It looks for greenlint in this order, and logs the list it will try:
 1. `greenlint.greenlintPath`, if you set it — the only candidate, because a
    typo there should be an error rather than a silent fallback to some other
    greenlint whose rules you never asked for;
-2. a greenlint checkout in a workspace root, so a checkout of the linter is linted
+1. a greenlint checkout in a workspace root, so a checkout of the linter is linted
    by its own working copy;
-3. `import greenlint` from `python3`, then `python` (`python` then `py` on
+1. `import greenlint` from `python3`, then `python` (`python` then `py` on
    Windows), then the interpreter that owns the `greenlint` command — read
    from its shebang — and pipx's venv. A pipx install is deliberately
    invisible to the `python3` on PATH, so looking only there would fail for
@@ -204,7 +204,7 @@ hundred files into a scan of a disk, and nothing in the editor makes that
 obvious. The scan says how many files it walked, and warns once past 20,000.
 The log line is the ground truth:
 
-```
+```text
 [greenlint] scanning /home/you/Projects
 [greenlint] scanned /home/you/Projects: 31,402 files in 24,110 ms (…)
 ```

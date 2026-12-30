@@ -53,7 +53,8 @@ export function renderReport(findings: Finding[], meta: ReportMeta): string {
   <footer>
     Every finding says why it wastes energy and what to do instead. CO2e figures
     are order-of-magnitude steers, not measurements.<br>
-    <a href="https://github.com/fabiocicerchia/greenlint">github.com/fabiocicerchia/greenlint</a> &middot; &copy; 2026 Fabio Cicerchia
+    <a href="https://github.com/fabiocicerchia/greenlint">github.com/fabiocicerchia/greenlint</a>
+    &middot; &copy; 2026 Fabio Cicerchia
   </footer>
 </div>
 </body>
@@ -74,7 +75,10 @@ function scanCost(stats?: ScanStats): string {
     return "";
   }
   const reused = stats.reusedFromStat + stats.reusedFromHash;
-  return ` · ${stats.files} files in ${stats.ms} ms (${stats.scanned} scanned, ${reused} reused from cache, ${stats.skipped} skipped)`;
+  return (
+    ` · ${stats.files} files in ${stats.ms} ms` +
+    ` (${stats.scanned} scanned, ${reused} reused from cache, ${stats.skipped} skipped)`
+  );
 }
 
 function ruleSummary(byRule: Map<string, Finding[]>): string {

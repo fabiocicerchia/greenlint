@@ -60,7 +60,7 @@ greenlint: 2 finding(s)
 
 One pass over the tree, no build, no execution:
 
-```
+```text
   greenlint <paths...>
       │
   walk ────────────────────► .git and node_modules pruned before descending
@@ -238,7 +238,7 @@ examples live in [`examples/`](examples/).
 ## Common errors
 
 **`greenlint: .greenlint.toml: \`disable\` must be a list, not a string — write \`disable = ["GL005"]\``** (exit 1)
-The easy typo. `disable = "GL005"` is a five-character string, and iterating
+The easy typo.`disable = "GL005"` is a five-character string, and iterating
 it would disable nothing while looking applied, so it is refused instead.
 
 **`greenlint: .greenlint.toml: invalid TOML — Invalid value (at end of document)`** (exit 1)
