@@ -271,15 +271,12 @@ the `greenlint` package and needs a greenlint new enough to have the scan API, s
 "the extension and the CLI are the same version" is a claim worth being true by
 construction rather than by remembering.
 
-The workflow is inert until the tokens exist. Each publish step is skipped when
-its secret is missing and the job summary says which and why, so a release
-without them packages the VSIX and attaches it to the release rather than
-failing.
+The VS Marketplace trusts the workflow itself, so there is no token for it. Open
+VSX needs one, and is skipped while it is missing; the job summary says so.
 
-- `VSCE_PAT` — an Azure DevOps Personal Access Token for an account owning the
-  `fabiocicerchia` publisher, scoped to **All accessible organizations** and
-  **Marketplace > Manage**. A token scoped to one organisation is rejected,
-  which is the usual first failure.
+- The VS Marketplace takes no token. The `fabiocicerchia` publisher has a
+  Trusted Publishing policy for this repository and its `publish-extension.yml`
+  (not `release.yml`, which only calls it). Without the policy the publish fails.
 - `OVSX_PAT` — an Open VSX token, where VSCodium and Cursor look. A separate
   registry with its own namespace, not a mirror.
 
